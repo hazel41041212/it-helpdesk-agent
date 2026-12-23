@@ -20,7 +20,6 @@ docker compose up --build
 
 啟動後打開瀏覽器：**http://localhost:8000**
 
-> 新手請看 👉 [docs/新手操作手冊.md](docs/新手操作手冊.md)，每一步都有說明。
 
 ---
 
@@ -49,18 +48,16 @@ flowchart LR
 
 ## 評分對照表
 
-| 代碼 | 項目 | 證據在哪裡 |
-|---|---|---|
-| **S1** | Agent 與工具 | 自建迴圈：[app/agent.py](app/agent.py)；3 個工具，其中 `search_runbook` 透過自建 MCP server：[mcp_server/rag_server.py](mcp_server/rag_server.py)；步數上限：`MAX_STEPS`（[app/config.py](app/config.py)）；危險工具人工確認：[policy.yaml](policy.yaml)、網頁確認按鈕；測試：[tests/test_agent.py](tests/test_agent.py)；截圖：`docs/evidence/s1_*.png` |
-| **S2** | RAG 與小型評估 | 向量庫 Chroma + 引用來源：[mcp_server/rag.py](mcp_server/rag.py)；10 題評估集：[eval/questions.jsonl](eval/questions.jsonl)；評估腳本：[eval/run_eval.py](eval/run_eval.py)；結果：[docs/EVAL.md](docs/EVAL.md) |
-| **S3** | 一次自我改進 | 失敗案例 → Skill：[skills/helpdesk_skill.md](skills/helpdesk_skill.md)；前後數字：[docs/EVAL.md](docs/EVAL.md)、`docs/evidence/eval_before.json`、`eval_after.json` |
-| **S4** | 容器化與 CI | [compose.yaml](compose.yaml)、[Dockerfile](Dockerfile)；CI：[.github/workflows/ci.yml](.github/workflows/ci.yml)；綠燈截圖：`docs/evidence/s4_ci_green.png` |
-| **S5** | 文件 | 本 README（啟動步驟、架構圖、評分對照）；治理說明：[docs/GOVERNANCE.md](docs/GOVERNANCE.md) |
-| **S6** | 發表 | Demo 腳本與 Q&A 準備：[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
-| 加分 | 狀態持久化 | 每步原子存檔 + `resume()`：[app/agent.py](app/agent.py)、[scripts/resume.py](scripts/resume.py)；測試 `test_state_saved_and_resume_after_interrupt`；截圖：`docs/evidence/bonus_resume.png` |
-| 加分 | 安全：Trivy 掃描 | CI 的 `docker` job：[.github/workflows/ci.yml](.github/workflows/ci.yml)；報告截圖：`docs/evidence/bonus_trivy.png` |
-
----
+| 代碼 | 項目 | 程式／設定 | 證據（截圖與檔案） |
+|---|---|---|---|
+| **S1** | Agent 與工具 | 自建迴圈 [app/agent.py](app/agent.py)；3 個工具，其中 `search_runbook` 透過自建 MCP server [mcp_server/rag_server.py](mcp_server/rag_server.py)；步數上限 `MAX_STEPS=8`（[app/config.py](app/config.py)）；危險工具人工確認 [policy.yaml](policy.yaml)；測試 [tests/test_agent.py](tests/test_agent.py) | [s1_answer_with_source.png](docs/evidence/s1_answer_with_source.png)、[s1_approval.png](docs/evidence/s1_approval.png)、[s1_full_flow.png](docs/evidence/s1_full_flow.png)、[s1_audit.png](docs/evidence/s1_audit.png) |
+| **S2** | RAG 與小型評估 | Chroma 向量庫＋引用來源 [mcp_server/rag.py](mcp_server/rag.py)；10 題評估集 [eval/questions.jsonl](eval/questions.jsonl)；評估腳本 [eval/run_eval.py](eval/run_eval.py) | [docs/EVAL.md](docs/EVAL.md)（正確率 90%、引用率 56%）、[eval_before.png](docs/evidence/eval_before.png)、[eval_before.json](docs/evidence/eval_before.json) |
+| **S3** | 一次自我改進 | 失敗案例 → Skill 規則 [skills/helpdesk_skill.md](skills/helpdesk_skill.md) | [docs/EVAL.md](docs/EVAL.md)（正確率 90%→100%、引用率 56%→100%）、[eval_after.png](docs/evidence/eval_after.png)、[eval_after.json](docs/evidence/eval_after.json) |
+| **S4** | 容器化與 CI | [compose.yaml](compose.yaml)、[Dockerfile](Dockerfile)、[.github/workflows/ci.yml](.github/workflows/ci.yml) | [s4_ci_green.png](docs/evidence/s4_ci_green.png)、GitHub Actions 頁面 |
+| **S5** | 文件 | 本 README（啟動步驟、架構圖、評分對照）；[docs/GOVERNANCE.md](docs/GOVERNANCE.md)；[AGENTS.md](AGENTS.md)；[docs/AI_USAGE.md](docs/AI_USAGE.md)；[CONTRIBUTIONS.md](CONTRIBUTIONS.md) | — |
+| **S6** | 發表 | Demo 腳本與 Q&A 準備 [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | 現場 demo |
+| 加分 | 安全：Trivy 映像掃描 | CI 的 `docker` job（[.github/workflows/ci.yml](.github/workflows/ci.yml)） | [bonus_trivy.png](docs/evidence/bonus_trivy.png)、[trivy-report.txt](docs/evidence/trivy-report.txt) |
+| 加分 | 狀態持久化（中斷後續跑） | 每步原子存檔＋`resume()`（[app/agent.py](app/agent.py)）、[scripts/resume.py](scripts/resume.py) | CI 測試 `test_state_saved_and_resume_after_interrupt`（[tests/test_agent.py](tests/test_agent.py)） |
 
 ## 專案結構
 
