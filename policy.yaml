@@ -1,0 +1,7 @@
+# 工具權限設定（治理說明 docs/GOVERNANCE.md 會引用這份）
+# allow = 直接執行；ask = 先問使用者，按「同意」才執行；deny = 禁止
+# 沒有列在這裡的工具，一律視為 deny。
+tools:
+  search_runbook: allow      # 查 IT 手冊（唯讀，來自自建 MCP server）
+  get_service_status: allow  # 查服務狀態（唯讀）
+  restart_service: ask       # 重啟服務（會改變系統，所以要人確認）

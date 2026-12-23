@@ -1,0 +1,7 @@
+{
+  "vpn": {"status": "down", "note": "VPN 閘道無回應，多位員工回報卡在 98%"},
+  "email": {"status": "running", "note": "正常"},
+  "printer": {"status": "degraded", "note": "列印佇列有 37 個工作卡住"},
+  "wifi": {"status": "running", "note": "正常"},
+  "erp": {"status": "running", "note": "正常"}
+}

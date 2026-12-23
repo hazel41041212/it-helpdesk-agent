@@ -1,0 +1,23 @@
+# 一行指令啟動：docker compose up --build
+# 啟動後打開瀏覽器：http://localhost:8000
+services:
+  agent:
+    build: .
+    image: it-helpdesk-agent:latest
+    ports:
+      - "8000:8000"
+    env_file: .env            # 放 GEMINI_API_KEY（不要上傳到 GitHub）
+    volumes:
+      - runtime:/app/runtime              # 向量庫、對話存檔、稽核紀錄（容器刪掉也不會不見）
+      - ./skills:/app/skills:ro           # 改 Skill 不用重新 build
+      - ./docs/evidence:/app/docs/evidence  # 評估結果直接出現在你的資料夾
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+
+volumes:
+  runtime:

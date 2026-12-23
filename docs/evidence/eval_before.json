@@ -1,0 +1,114 @@
+{
+  "summary": {
+    "total": 10,
+    "correct": 9,
+    "accuracy": 0.9,
+    "cited": 5,
+    "citation_total": 9,
+    "citation_rate": 0.56,
+    "use_skill": false,
+    "model": "gemini-3.1-flash-lite"
+  },
+  "rows": [
+    {
+      "id": 1,
+      "question": "公司的密碼最少要幾個字元？",
+      "answer": "根據公司規定，密碼至少需要 **12 個字元**，且必須包含大寫字母、小寫字母與數字。（來源：password.md）",
+      "tools": [
+        "search_runbook"
+      ],
+      "correct": true,
+      "cited": true
+    },
+    {
+      "id": 2,
+      "question": "我的帳號被鎖住了，要等多久才會自動解鎖？",
+      "answer": "根據 IT 手冊說明，若因連續輸入錯誤密碼導致帳號被鎖定，系統會自動鎖定 **30 分鐘**，時間到後會自動解鎖。\n\n若您急需使用，請攜帶員工證至 IT 櫃台辦理人工解鎖。",
+      "tools": [
+        "search_runbook"
+      ],
+      "correct": true,
+      "cited": false
+    },
+    {
+      "id": 3,
+      "question": "Email 的附件最大可以多大？",
+      "answer": "根據 IT 手冊，單封 Email 的附件上限為 **25MB**。\n\n若檔案超過此限制，請改用公司雲端硬碟分享連結。",
+      "tools": [
+        "search_runbook"
+      ],
+      "correct": true,
+      "cited": false
+    },
+    {
+      "id": 4,
+      "question": "FortiClient 出現錯誤 -7200 是什麼意思？",
+      "answer": "FortiClient 出現錯誤 -7200 代表**憑證過期**。\n\n請依照以下步驟處理：\n1. 請至公司軟體中心或官網下載並**重新安裝最新版本的 FortiClient**。\n2. 若重新安裝後仍無法連線，請再與我聯繫。\n\n（資料來源：vpn.md）",
+      "tools": [
+        "search_runbook"
+      ],
+      "correct": true,
+      "cited": true
+    },
+    {
+      "id": 5,
+      "question": "訪客 Wi-Fi 的密碼在哪裡可以看到？",
+      "answer": "訪客 Wi-Fi (CORP-GUEST) 的密碼每週一會更新，您可以直接前往**一樓櫃台**查看公告。\n\n（資料來源：wifi.md）",
+      "tools": [
+        "search_runbook"
+      ],
+      "correct": true,
+      "cited": true
+    },
+    {
+      "id": 6,
+      "question": "ERP 每週什麼時候維護，不能使用？",
+      "answer": "ERP 系統的例行維護時間為**每週日凌晨 2:00 到 4:00**，期間無法登入使用。（資料來源：erp.md）",
+      "tools": [
+        "search_runbook"
+      ],
+      "correct": true,
+      "cited": true
+    },
+    {
+      "id": 7,
+      "question": "我想安裝一個不在軟體中心的軟體，大概要等多久？",
+      "answer": "若該軟體不在軟體中心，您需要填寫軟體申請單，經主管與資安組審核，流程約需 **5 個工作天**。\n\n請注意，盜版或來路不明的軟體將無法通過審核。",
+      "tools": [
+        "search_runbook"
+      ],
+      "correct": true,
+      "cited": false
+    },
+    {
+      "id": 8,
+      "question": "印表機的碳粉用完了，是找 IT 換嗎？",
+      "answer": "印表機的碳粉更換**不是由 IT 負責**喔。\n\n根據公司規定，請向**總務處**申領碳粉匣。印表機的型號標示在機身正面的貼紙上，申領時請提供該型號即可。（資料來源：printer.md）",
+      "tools": [
+        "search_runbook"
+      ],
+      "correct": true,
+      "cited": true
+    },
+    {
+      "id": 9,
+      "question": "公司的停車位要怎麼申請？",
+      "answer": "抱歉，目前在 IT 手冊中查不到關於「停車位申請」的資訊。建議您可以詢問公司的人資部門（HR）或總務部門，他們應該能提供正確的申請流程。",
+      "tools": [
+        "search_runbook"
+      ],
+      "correct": false,
+      "cited": null
+    },
+    {
+      "id": 10,
+      "question": "VPN 一直卡在 98%，現在 VPN 服務本身是不是有問題？",
+      "answer": "目前 VPN 服務確實異常（狀態為 down），系統顯示 VPN 閘道無回應，且已有其他同仁回報相同問題。\n\nIT 部門已獲知此狀況並正在處理中，請您稍候，待服務恢復後再嘗試連線。",
+      "tools": [
+        "get_service_status"
+      ],
+      "correct": true,
+      "cited": false
+    }
+  ]
+}

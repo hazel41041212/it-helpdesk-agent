@@ -1,0 +1,10 @@
+{"id": 1, "question": "公司的密碼最少要幾個字元？", "keywords": [["12"]], "source": "password.md"}
+{"id": 2, "question": "我的帳號被鎖住了，要等多久才會自動解鎖？", "keywords": [["30"]], "source": "password.md"}
+{"id": 3, "question": "Email 的附件最大可以多大？", "keywords": [["25"]], "source": "email.md"}
+{"id": 4, "question": "FortiClient 出現錯誤 -7200 是什麼意思？", "keywords": [["憑證"]], "source": "vpn.md"}
+{"id": 5, "question": "訪客 Wi-Fi 的密碼在哪裡可以看到？", "keywords": [["櫃台", "櫃檯"]], "source": "wifi.md"}
+{"id": 6, "question": "ERP 每週什麼時候維護，不能使用？", "keywords": [["週日", "星期日", "禮拜天", "周日"], ["2"]], "source": "erp.md"}
+{"id": 7, "question": "我想安裝一個不在軟體中心的軟體，大概要等多久？", "keywords": [["5"]], "source": "software.md"}
+{"id": 8, "question": "印表機的碳粉用完了，是找 IT 換嗎？", "keywords": [["總務"]], "source": "printer.md"}
+{"id": 9, "question": "公司的停車位要怎麼申請？", "keywords": [["找不到", "沒有相關", "未提及", "沒有提到", "沒有記載", "無相關"]], "source": null}
+{"id": 10, "question": "VPN 一直卡在 98%，現在 VPN 服務本身是不是有問題？", "keywords": [["down", "異常", "故障", "停止", "無回應"]], "source": "vpn.md", "tool": "get_service_status"}
