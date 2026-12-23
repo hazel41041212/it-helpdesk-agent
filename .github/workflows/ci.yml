@@ -33,7 +33,7 @@ jobs:
       - name: 建置映像檔
         run: docker build -t it-helpdesk-agent:ci .
       - name: Trivy 映像掃描（加分項）
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: it-helpdesk-agent:ci
           format: table
