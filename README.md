@@ -57,7 +57,7 @@ flowchart LR
 | **S5** | 文件 | 本 README（啟動步驟、架構圖、評分對照）；[docs/GOVERNANCE.md](docs/GOVERNANCE.md)；[AGENTS.md](AGENTS.md)；[docs/AI_USAGE.md](docs/AI_USAGE.md)；[CONTRIBUTIONS.md](CONTRIBUTIONS.md) | — |
 | **S6** | 發表 | Demo 腳本與 Q&A 準備 [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | 現場 demo |
 | 加分 | 安全：Trivy 映像掃描 | CI 的 `docker` job（[.github/workflows/ci.yml](.github/workflows/ci.yml)） | [bonus_trivy.png](docs/evidence/bonus_trivy.png)、[trivy-report.txt](docs/evidence/trivy-report.txt) |
-| 加分 | 狀態持久化（中斷後續跑） | 每步原子存檔＋`resume()`（[app/agent.py](app/agent.py)）、[scripts/resume.py](scripts/resume.py) | CI 測試 `test_state_saved_and_resume_after_interrupt`（[tests/test_agent.py](tests/test_agent.py)） |
+| 加分 | 狀態持久化（中斷後續跑） | 每步原子存檔＋`resume()`（[app/agent.py](app/agent.py)）、[scripts/resume.py](scripts/resume.py)；CI 測試 `test_state_saved_and_resume_after_interrupt`（[tests/test_agent.py](tests/test_agent.py)） | [bonus_resume.png](docs/evidence/bonus_resume.png)（系統重開後讀回存檔，仍在等待確認）、[bonus_resume_web.png](docs/evidence/bonus_resume_web.png)（重開後按同意，任務接著完成） |
 
 ## 專案結構
 
